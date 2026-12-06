@@ -23,8 +23,6 @@ steps:
       target-org: ${{ steps.create-org.target-org }}
   load-data:
     task: data/import/tree
-    if:
-      value: ${{ steps.create-org.created }}
-      equals: true
+    if: ${{ steps.create-org.created }}
     params:
       target-org: ${{ steps.create-org.target-org }}
